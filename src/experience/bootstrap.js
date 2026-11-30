@@ -60,7 +60,7 @@ export async function startExperience(){
  container.querySelectorAll('img').forEach(img=>{img.decoding='async';if(!img.closest('.ec-scene,.ec-header,.innovation-page .hero-image'))img.loading='lazy';});
  addFooter(container);
  mountAnalytics(container);
- mountPropertyLanding(container,properties);
+ mountPropertyLanding(container,properties,siteContent);
 }
 
 function mountBrandArtwork(container){

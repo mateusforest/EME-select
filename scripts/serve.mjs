@@ -11,7 +11,7 @@ if (existsSync(envPath)) process.loadEnvFile(envPath);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 const port = Number(process.env.EME_PREVIEW_PORT || 4191);
 const api = createPortalApi({ dbPath: process.env.EME_DB_PATH || resolve(dirname(fileURLToPath(import.meta.url)), '../.eme-private/portal.sqlite') });
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 if (!existsSync(resolve(root, 'index.html'))) { console.error('Gere o site primeiro com npm run build.'); process.exit(1); }
 const server = http.createServer(async (req, res) => {
   try {

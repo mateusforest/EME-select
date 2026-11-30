@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap');
+@import '../manrope.css';
 html:has(.sw-page),body:has(.sw-page){margin:0;background:#f1f0e8}
 .sw-page{--paper:#f1f0e8;--ink:#173f33;--muted:#657b70;--gold:#8c6b30;--line:#d2d9cd;background:var(--paper);color:var(--ink);font:400 14px/1.65 Manrope,Arial,sans-serif;padding-top:1px}
 .sw-page h1,.sw-page h2,.sw-page h3{font-weight:400;letter-spacing:-.045em;line-height:1.12}

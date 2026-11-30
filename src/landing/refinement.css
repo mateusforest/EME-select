@@ -1,0 +1,280 @@
+/* Refino de UX da landing (regras em .ux-profile.md): um só serifado para o
+   acento, raios consistentes, piso de 12px, alvos de 44px e movimento dentro
+   dos tokens. Fica por último para valer sobre as camadas anteriores. */
+.ms-home {
+  --serif: Georgia, 'Times New Roman', serif;
+  --radius-media: 16px;
+  --radius-tile: 12px;
+  --meta-ink: #52604f; /* 6,2:1 sobre o papel */
+}
+
+/* Raios: 16px nas superfícies grandes, 12px nos blocos menores. */
+.ms-home .edition-cover,
+.ms-home .edition-collection-art,
+.ms-home .ms-owner { border-radius: var(--radius-media); }
+.ms-home .ms-listing > div { border-radius: var(--radius-tile); }
+@media (max-width: 760px) {
+  .ms-home .edition-rows .edition-row { border-radius: var(--radius-tile); }
+}
+
+/* Capa: contador da imagem ao lado das setas. */
+.res-frame figcaption div { align-items: center; }
+.res-count { margin-right: 8px; color: #e9ecdf; font-variant-numeric: tabular-nums; }
+
+/* Coleção: troca de imagem em 300ms, só opacidade. */
+.ms-home .edition-collection-art img { transition: opacity .3s ease-out; }
+
+/* Piso de 12px e rótulos em caixa normal nos lançamentos. */
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__eyebrow, .veredas-eyebrow, .reserved-launch-kicker, .moradas-feature__caption > span, .moradas-feature__signature, .moradas-feature__footer > span, .moradas-feature__footer > a, .veredas-cover-tag, .reserved-launch-soon, .reserved-launch-caption, .reserved-launch-note) {
+  font-size: .75rem;
+}
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__eyebrow, .veredas-eyebrow, .reserved-launch-kicker, .moradas-feature__caption > span, .veredas-cover-tag, .reserved-launch-soon) {
+  letter-spacing: .02em;
+  text-transform: none;
+}
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .reserved-launch-note { color: var(--meta-ink); }
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__eyebrow, .veredas-eyebrow, .reserved-launch-kicker) {
+  color: var(--moss);
+}
+
+/* Piso de 12px e contraste AA nos cartões dos consultores. */
+.pfh.ms-home .pfh-team .select-team-heading .select-overline {
+  color: var(--meta-ink);
+  font-size: .75rem;
+  letter-spacing: .02em;
+}
+.pfh.ms-home .pfh-team :is(.select-team-role, .select-team-content > small, .select-team-summary > span, .select-team-photo-label) {
+  font-size: .75rem;
+}
+.pfh.ms-home .pfh-team .select-team-role { color: var(--meta-ink); }
+.pfh.ms-home .pfh-team .select-team-photo-label { letter-spacing: .14em; }
+.ms-home .ms-footer small { font-size: .75rem; }
+
+/* Alvos de toque de 44px nos links de texto. */
+.ms-home .edition-index-title a,
+.ms-home .ms-footer nav a,
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .moradas-feature__footer > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ms-home .ms-footer nav { row-gap: 0; }
+
+/* Cabeçalho: área de toque maior nos botões da busca, sem mudar o desenho. */
+html #eme-continuo.has-property-landing .ec-header .ex-search-submit { position: relative; }
+html #eme-continuo.has-property-landing .ec-header .ex-microphone::before,
+html #eme-continuo.has-property-landing .ec-header .ex-search-submit::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
+@media (max-width: 760px) {
+  /* Nome da categoria legível sobre a foto. */
+  .ms-home .edition-rows .edition-row span,
+  #eme-continuo .ms-home .edition-rows .edition-row span { color: #fff; }
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(li, .veredas-contact) { font-size: .75rem; }
+}
+
+/* --- Ajustes do ux-audit --------------------------------------------- */
+
+/* Movimento: só opacidade e transform, em 200ms. Cor e borda mudam sem animar. */
+html #eme-continuo.has-property-landing .ec-header,
+html #eme-continuo.has-property-landing .ec-header .ec-text-button,
+#eme-continuo .ms-home .ms-button,
+.pfh.ms-home .pfh-team .select-team-card,
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .reserved-launch-cta,
+.pfh.ms-home .pfh-team .select-team-card *,
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .moradas-feature__cta {
+  transition-property: opacity, transform;
+  transition-duration: .2s;
+}
+
+/* Sem vidro fosco: o cabeçalho já é opaco e o botão sobre a foto fica sólido. */
+html #eme-continuo.has-property-landing .ec-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .moradas-feature__preview-action .moradas-feature__cta {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #faf9f3;
+}
+
+/* Cabeçalho: alvos de 44px sem mudar o desenho. */
+html #eme-continuo.has-property-landing .ec-header .ec-favorites::before { content: ''; position: absolute; inset: 0 -8px; }
+html #eme-continuo.has-property-landing .ec-header .es-access { min-height: 44px; margin-block: -5px; }
+html #eme-continuo.has-property-landing .ec-header .es-access::before { top: 21px; bottom: 0; }
+html #eme-continuo.has-property-landing .ec-header .es-access::after { bottom: 8px; }
+html #eme-continuo.has-property-landing .ec-header .ex-search { height: 44px; }
+html #eme-continuo.has-property-landing .ec-header .ex-search input { align-self: stretch; height: auto; min-height: 44px; }
+
+/* Capa: dica visível no hover e no foco dos botões de imagem. */
+.res-frame figcaption button { position: relative; }
+.res-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--forest, #0f1f17);
+  color: #f8f7f2;
+  font-size: .75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease-out;
+}
+.res-frame figcaption button:focus-visible .res-tip { opacity: 1; }
+@media (hover: hover) {
+  .res-frame figcaption button:hover .res-tip { opacity: 1; }
+}
+
+/* Filtro: painel lateral em vez de modal no centro (tarefa curta). */
+dialog.dialog.edition-filter[open] {
+  width: min(440px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border: 0;
+  border-left: 1px solid #d6dacc;
+  border-radius: 0;
+  animation: ms-slide-in .3s ease-out;
+}
+@keyframes ms-slide-in { from { transform: translateX(100%); } }
+
+/* Tipografia: escala 16 / 14 / 12, títulos com entrelinha de 1,1 a 1,25,
+   texto com 1,5 a 1,6 e meta de 12px com até 1,4. */
+html #eme-continuo .ms-home :is(h1, h2),
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(h2, h3) { line-height: 1.1; }
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .veredas-copy h2 span { line-height: 1.25; }
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__description, .veredas-copy > p:not([class])) {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__location, .veredas-location, .reserved-launch-intro, .reserved-launch-copy > p:not([class])),
+.pfh.ms-home .pfh-team .select-team-heading > p { line-height: 1.6; }
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.veredas-cover-link, .veredas-primary, .veredas-contact, .reserved-launch-cta, .moradas-feature__cta, .moradas-feature__footer > a),
+.pfh.ms-home .pfh-team .select-team-description,
+html #eme-continuo .ms-home :is(.edition-actions button, .edition-directory a, .edition-directory button, .edition-index-title a, .ms-switch button, .ms-button, .ms-footer nav a) {
+  font-size: .875rem;
+}
+.pfh.ms-home .pfh-team .select-team-description { line-height: 1.6; }
+html #eme-continuo .ms-home :is(.edition-directory > span, .res-frame figcaption, .ms-footer-brand span) { font-size: .75rem; }
+html #eme-continuo .ms-home :is(.res-location, .edition-directory > span, .res-frame figcaption, .ms-footer small, .ms-footer-brand span),
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__eyebrow, .moradas-feature__signature, .moradas-feature__caption > span, .moradas-feature__footer > span, li, .veredas-cover-tag, .veredas-eyebrow, .reserved-launch-soon, .reserved-launch-caption, .reserved-launch-kicker, .reserved-launch-note),
+.pfh.ms-home .pfh-team :is(.select-overline, .select-team-photo-label, .select-team-role, .select-team-content > small, .select-team-summary > span, .select-team-open) { line-height: 1.4; }
+
+/* --- Evolução: movimento e acabamento ----------------------------------
+   Base: skills de Emil Kowalski, impeccable e taste-skill, dentro do
+   .ux-profile.md (100 a 300ms, só transform e opacidade, ease-out na
+   entrada e ease-in na saída, nada de bounce). */
+.ms-home,
+dialog.dialog {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in: cubic-bezier(.55, 0, 1, .45);
+}
+
+/* Toque: sem o flash cinza do navegador e sem atraso de duplo toque. */
+.ms-home :is(a, button) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Seleção de texto na paleta (areia sob tinta floresta, 10:1). */
+.ms-home ::selection { background: #c7cbb8; color: #0f1f17; }
+
+/* Títulos com quebra equilibrada e parágrafos sem palavra sozinha na última linha. */
+.ms-home :is(h1, h2, h3) { text-wrap: balance; }
+.ms-home p { text-wrap: pretty; }
+
+/* Resposta ao clique: o botão afunda um pouco (100ms, sem depender de hover). */
+html #eme-continuo .ms-home :is(.edition-actions button, .res-frame figcaption button, .edition-directory button, .ms-switch button, .ms-button),
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__cta, .veredas-primary, .reserved-launch-cta) {
+  transition-property: opacity, transform;
+  transition-duration: .1s;
+  transition-timing-function: var(--ease-out);
+}
+html #eme-continuo .ms-home :is(.edition-actions button, .res-frame figcaption button, .edition-directory button, .ms-switch button, .ms-button):active,
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__cta, .veredas-primary, .reserved-launch-cta):active {
+  transform: scale(.97);
+}
+.pfh.ms-home .pfh-team .select-team-card:active { transform: scale(.99); }
+
+/* Setas acompanham o ponteiro: deslizam 2 a 3px na direção para onde levam. */
+.ms-home .edition-row svg,
+.ms-home .edition-index-title a svg,
+.pfh.ms-home .pfh-team .select-team-open > span svg,
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__cta, .moradas-feature__footer > a, .veredas-cover-link, .veredas-primary, .veredas-contact, .reserved-launch-cta) svg {
+  transition: transform .15s var(--ease-out);
+}
+.ms-home .edition-row[data-active=true] svg { transition-duration: .2s; }
+@media (hover: hover) and (pointer: fine) {
+  .ms-home .edition-index-title a:hover svg,
+  .pfh.ms-home .pfh-team .select-team-card:hover .select-team-open > span svg,
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__footer > a, .veredas-cover-link, .veredas-contact, .reserved-launch-cta):hover svg { transform: translate(2px, -2px); }
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__cta, .veredas-primary):hover svg { transform: translateX(3px); }
+  /* Cartão de consultor sobe 2px. */
+  .pfh.ms-home .pfh-team .select-team-card:hover { transform: translateY(-2px); }
+}
+/* Em tela de toque o hover não fica preso depois do toque. */
+@media (hover: none) {
+  .pfh.ms-home .pfh-team .select-team-card:hover { border-color: #dce2d4; box-shadow: none; }
+  .pfh.ms-home .pfh-team .select-team-card:hover .select-team-open > span { background: transparent; border-color: #d1daca; color: inherit; }
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .veredas-cover:hover > img { transform: none; }
+}
+/* Foto do Veredas: zoom de 1,025 em 300ms (era 400ms). */
+:is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .veredas-cover > img { transition: transform .3s var(--ease-out); }
+
+/* Coleção: troca de imagem em 200ms, para acompanhar o mouse sem atraso. */
+.ms-home .edition-collection-art img { transition: opacity .2s var(--ease-out); }
+
+/* Capa: a foto nova surge por cima da anterior e assenta de 1,02 para 1. */
+html #eme-continuo .ms-home .res-frame img { opacity: 0; transition: opacity .2s var(--ease-in); }
+html #eme-continuo .ms-home .res-frame img.is-active { opacity: 1; transition: opacity .3s var(--ease-out); }
+html #eme-continuo .ms-home .res-frame.has-moved img.is-active { animation: ms-settle .3s var(--ease-out); }
+@keyframes ms-settle { from { transform: scale(1.02); } }
+
+/* Entrada da capa, uma vez por visita: local, título, texto e botões sobem
+   8px em sequência; a foto assenta. Nada fica escondido sem a animação. */
+.ms-home .edition-cover.is-entering :is(.res-location, .res-title h1, .res-title p, .edition-actions) { animation: ms-rise .3s var(--ease-out) backwards; }
+.ms-home .edition-cover.is-entering .res-title h1 { animation-delay: .06s; }
+.ms-home .edition-cover.is-entering .res-title p { animation-delay: .12s; }
+.ms-home .edition-cover.is-entering .edition-actions { animation-delay: .18s; }
+html #eme-continuo .ms-home .edition-cover.is-entering .res-frame img.is-active { animation: ms-settle .3s var(--ease-out); }
+@keyframes ms-rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* Lançamentos: o conteúdo da aba nova entra em 200ms, sem cascata. */
+.ms-home .ms-development > * { animation: ms-rise .2s var(--ease-out); }
+
+/* Painel de filtro e janelas: entrada suave, fundo escurece junto. */
+dialog.dialog.edition-filter[open] { animation: ms-slide-in .3s var(--ease-out); overscroll-behavior: contain; }
+dialog.dialog:is(.edition-dialog, .veredas-dialog, .select-profile-dialog)[open] { animation: ms-pop .2s var(--ease-out); }
+dialog.dialog:is(.edition-filter, .edition-dialog, .veredas-dialog, .select-profile-dialog)[open]::backdrop { animation: ms-fade .2s var(--ease-out); }
+@keyframes ms-pop { from { opacity: 0; transform: scale(.96); } }
+@keyframes ms-fade { from { opacity: 0; } }
+
+@media (max-width: 760px) {
+  html #eme-continuo.has-property-landing .ec-header .ec-brand { position: relative; }
+  html #eme-continuo.has-property-landing .ec-header .ec-brand::before { content: ''; position: absolute; inset: -2px 0; }
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development.ms-development p:is(.moradas-feature__location, .veredas-location) { line-height: 1.4; }
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .reserved-launch-copy > p:not([class]) { font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-home .edition-collection-art img,
+  .res-tip { transition: none; }
+  /* Menos movimento: nada desliza, sobe ou encolhe; só opacidade curta. */
+  html #eme-continuo .ms-home :is(.edition-actions button, .res-frame figcaption button, .edition-directory button, .ms-switch button, .ms-button):active,
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development :is(.moradas-feature__cta, .veredas-primary, .reserved-launch-cta):active,
+  .pfh.ms-home .pfh-team .select-team-card:is(:active, :hover),
+  .ms-home .edition-row[data-active=true] svg,
+  .ms-home .edition-index-title a:hover svg,
+  .pfh.ms-home .pfh-team .select-team-card:hover .select-team-open > span svg,
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development a:hover svg,
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development button:hover svg,
+  :is(html #eme-continuo .pfh.ms-home, .pfh.ms-home) #lancamentos .pfh-development .veredas-cover:hover > img { transform: none; }
+  html #eme-continuo .ms-home .res-frame img,
+  html #eme-continuo .ms-home .res-frame img.is-active { transition: opacity .15s linear; }
+  html #eme-continuo .ms-home .res-frame.has-moved img.is-active,
+  html #eme-continuo .ms-home .edition-cover.is-entering .res-frame img.is-active,
+  .ms-home .edition-cover.is-entering :is(.res-location, .res-title h1, .res-title p, .edition-actions),
+  dialog.dialog:is(.edition-filter, .edition-dialog, .veredas-dialog, .select-profile-dialog)[open] { animation: none; }
+  .ms-home .ms-development > *,
+  dialog.dialog:is(.edition-filter, .edition-dialog, .veredas-dialog, .select-profile-dialog)[open]::backdrop { animation: ms-fade .15s linear; }
+}

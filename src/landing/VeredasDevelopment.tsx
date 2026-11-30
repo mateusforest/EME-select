@@ -16,11 +16,11 @@ export default function VeredasDevelopment(){
   <article className="veredas-card" aria-labelledby="veredas-title">
    <button className="veredas-cover" onClick={()=>{setPhoto(0);setOpen(true);}} aria-label="Ver fotos e detalhes do Veredas — Etapa III" aria-haspopup="dialog">
     <img src={photos[0].src} alt={photos[0].alt} width="1600" height="900" loading="lazy"/>
-    <span className="veredas-cover-tag">VEREDAS · VACARIA</span>
+    <span className="veredas-cover-tag">Veredas · Vacaria</span>
     <span className="veredas-cover-link">Conheça o bairro <ArrowUpRight size={18}/></span>
    </button>
    <div className="veredas-copy">
-    <p className="veredas-eyebrow">LOTEAMENTO · ETAPA III</p>
+    <p className="veredas-eyebrow">Loteamento · Etapa III</p>
     <h2 id="veredas-title">Veredas<span>Um novo lugar para seus planos.</span></h2>
     <p className="veredas-location">Innovar Urbanizadora · Vacaria, RS</p>
     <p>Um bairro que conecta moradia, natureza e novas possibilidades. Conheça a terceira etapa comercial do Veredas Bairro Parque &amp; Parque de Negócios.</p>
@@ -34,7 +34,7 @@ export default function VeredasDevelopment(){
     <img src={photos[photo].src} alt={photos[photo].alt} width="1600" height="900"/>
     <div className="veredas-gallery-controls"><button aria-label="Foto anterior" onClick={()=>setPhoto((photo+photos.length-1)%photos.length)}><ChevronLeft size={20}/></button><span aria-live="polite">{photo+1} / {photos.length} · {photos[photo].caption}</span><button aria-label="Próxima foto" onClick={()=>setPhoto((photo+1)%photos.length)}><ChevronRight size={20}/></button></div>
    </div>
-   <div className="veredas-details"><p className="veredas-eyebrow">BAIRRO PARQUE &amp; PARQUE DE NEGÓCIOS</p><h3>Espaço para construir novos caminhos.</h3><p>Na Avenida Antônio Ribeiro Branco, junto ao Kartódromo e ao Parque de Rodeios, em Vacaria. Um projeto que reúne espaços para morar e para negócios, com praças e áreas verdes no planejamento do bairro.</p><p className="veredas-photo-note">As fotos apresentam o bairro e a infraestrutura da primeira fase. Consulte nossa equipe sobre a localização e a disponibilidade dos lotes da Etapa III.</p><a className="veredas-primary" href={contact} target="_blank" rel="noopener noreferrer">Quero conhecer os lotes <ArrowUpRight size={19}/></a></div>
+   <div className="veredas-details"><p className="veredas-eyebrow">Bairro Parque &amp; Parque de Negócios</p><h3>Espaço para construir novos caminhos.</h3><p>Na Avenida Antônio Ribeiro Branco, junto ao Kartódromo e ao Parque de Rodeios, em Vacaria. Um projeto que reúne espaços para morar e para negócios, com praças e áreas verdes no planejamento do bairro.</p><p className="veredas-photo-note">As fotos apresentam o bairro e a infraestrutura da primeira fase. Consulte nossa equipe sobre a localização e a disponibilidade dos lotes da Etapa III.</p><a className="veredas-primary" href={contact} target="_blank" rel="noopener noreferrer">Quero conhecer os lotes <ArrowUpRight size={19}/></a></div>
   </Dialog>}
  </>;
 }

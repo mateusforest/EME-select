@@ -14,7 +14,7 @@ export default function TeamProfiles(){
  const [person,setPerson]=useState<TeamPerson|null>(null);
  return <>
   <div className="select-team-heading">
-   <div><p className="select-overline">CONSULTORES EME</p><h2>Fale com nossos consultores.</h2></div>
+   <div><p className="select-overline">Consultores EME</p><h2>Fale com nossos consultores.</h2></div>
    <p>Pessoas próximas para entender seus planos e acompanhar sua escolha.</p>
   </div>
   <div className="select-team-grid select-team-grid--editorial">
