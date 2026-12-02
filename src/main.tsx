@@ -25,7 +25,8 @@ const App = isSwitchInvite ? SwitchInvitePage : isSwitchProfessionals ? SwitchPr
 
 const legacyPublic = /^#\/(?:empreendimentos|curadoria|comparar|equipe|pessoas|perfil)(?:\/|\?|$)/.test(window.location.hash);
 if (!isSwitchProfessionals && !isSwitchInvite && !isSwitch && !isSelect && !isPresentation && !isSubmission && !legacyPublic) {
-  void import('./experience/bootstrap.js').then(module => module.startExperience());
+  if (/^\/inovacao\/?$/.test(location.pathname)) {void import('./experience/bootstrap.js').then(module => module.startExperience());}
+  else {void import('./editorial/bootstrap.js').then(module => module.startEditorial());}
 } else {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><Suspense fallback={<div role="status" style={{ padding: 32, color: '#173c32', fontFamily: 'Arial, sans-serif' }}>Carregando EME Select…</div>}><App /></Suspense></React.StrictMode>,
