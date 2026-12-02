@@ -12,26 +12,30 @@ export default function ProjectCover() {
   const [mode, setMode] = useState<'gallery' | 'film' | 'plans' | null>(null);
   const [index, setIndex] = useState(0);
   const [floor, setFloor] = useState(0);
-  const [moved, setMoved] = useState(false);
   // A entrada da capa roda uma vez por visita, não a cada volta à página inicial.
   const [enter] = useState(() => {
     try { return !sessionStorage.getItem('ms-cover-seen'); } catch { return false; }
   });
   useEffect(() => { try { sessionStorage.setItem('ms-cover-seen', '1'); } catch { /* sem storage */ } }, []);
-  const move = (step: number) => { setMoved(true); setIndex(i => (i + step + views.length) % views.length); };
+  const move = (step: number) => setIndex(i => (i + step + views.length) % views.length);
   return <>
-    <section className={'edition-cover' + (enter ? ' is-entering' : '')} aria-labelledby="ms-title">
-      <div className="res-intro">
-        <span className="res-location">Vacaria <i/> Rio Grande do Sul</span>
-        <div className="res-title"><h1 id="ms-title">Casa M<br/><em>Veredas.</em></h1>
-          <p>Quatro suítes, dois pavimentos e um pátio que aproxima a casa do jardim.</p>
-        </div>
-        <div className="edition-actions"><button onClick={() => setMode('gallery')}>Ver projeto <Expand size={14}/></button><button className="res-film" onClick={() => setMode('film')}><Play size={13}/> Ver filme</button></div>
-      </div>
-      <figure className={'res-frame' + (moved ? ' has-moved' : '')}>
+    <section className={'rx-hero' + (enter ? ' is-entering' : '')} aria-labelledby="ms-title">
+      <div className="rx-hero-media">
         {views.map((view, i) => <img key={view.src} src={view.src} alt={i === index ? view.label : ''} aria-hidden={i !== index} className={i === index ? 'is-active' : ''} fetchPriority={i === 0 ? 'high' : 'low'}/>)}
-        <figcaption><span aria-live="polite">{views[index].label}</span><div><span className="res-count" aria-hidden="true">{index + 1} / {views.length}</span><button aria-label="Ver imagem anterior" onClick={()=>move(-1)}><ChevronLeft size={18} aria-hidden="true"/><span className="res-tip" aria-hidden="true">Ver imagem anterior</span></button><button aria-label="Ver imagem seguinte" onClick={()=>move(1)}><ChevronRight size={18} aria-hidden="true"/><span className="res-tip" aria-hidden="true">Ver imagem seguinte</span></button></div></figcaption>
-      </figure>
+      </div>
+      <div className="rx-hero-copy">
+        <p className="rx-hero-place">Vacaria, Rio Grande do Sul</p>
+        <h1 id="ms-title">Casa M<br/>Veredas</h1>
+        <p className="rx-hero-lede">Quatro suítes, dois pavimentos e um pátio que aproxima a casa do jardim.</p>
+        <div className="rx-hero-actions">
+          <button type="button" className="rx-btn rx-btn-light" onClick={() => setMode('gallery')}><span className="rx-dot" aria-hidden="true"><Expand size={13}/></span>Ver projeto</button>
+          <button type="button" className="rx-btn rx-btn-dark" onClick={() => setMode('film')}><Play size={14} aria-hidden="true"/>Ver filme</button>
+        </div>
+      </div>
+      <div className="rx-hero-rail" role="group" aria-label="Perspectivas do projeto">
+        {views.map((view, i) => <button key={view.src} type="button" aria-pressed={i === index} aria-label={'Mostrar ' + view.label.toLowerCase()} onClick={() => setIndex(i)}><img src={view.src} alt="" loading="lazy"/></button>)}
+        <p><span aria-live="polite">{views[index].label}</span><small>Perspectiva ilustrativa · {index + 1} de {views.length}</small></p>
+      </div>
     </section>
     {mode && <Dialog title="Casa M Veredas" wide className="edition-dialog" onClose={() => setMode(null)}>
       <div className="edition-view-switch"><button aria-pressed={mode === 'film'} onClick={() => setMode('film')}>Filme</button><button aria-pressed={mode === 'gallery'} onClick={() => setMode('gallery')}>Galeria</button><button aria-pressed={mode === 'plans'} onClick={() => setMode('plans')}>Plantas</button></div>
