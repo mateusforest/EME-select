@@ -54,9 +54,11 @@ export async function buildMetrics(db,now=new Date()){
  ]);
  put('leads',leads);put('leads30d',leads30d);
 
- const days=await db.rows('eme_cases','select=visits:data->visits,pageViews:data->pageViews&data->>kind=eq.site_analytics&data->>day=gte.'+from+'&data->>day=lte.'+today+'&order=id&limit=40');
+ const days=await db.rows('eme_cases','select=visits:data->visits,pageViews:data->pageViews&data->>kind=eq.site_analytics&data->>day=gte.'+from+'&data->>day=lte.'+today+'&order=id&limit=497');
  if(days){
-  if(days.length>31)throw reportError(502,'Medição diária com registros duplicados.');
+  // O portal grava até 16 registros por dia (um por grupo de sessões) e o relatório de 30 dias soma todos.
+  // Acima de 16 × 31 registros a leitura estaria cortada: melhor recusar do que somar a menos.
+  if(days.length>496)throw reportError(502,'Medição diária acima do limite de leitura.');
   let visits=0,pageViews=0;
   for(const day of days){visits=add(visits,count(day.visits));pageViews=add(pageViews,count(day.pageViews));}
   put('visits30d',visits);put('pageViews30d',pageViews);

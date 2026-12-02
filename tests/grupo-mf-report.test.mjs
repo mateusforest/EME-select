@@ -136,3 +136,13 @@ test('api/portal.js encaminha a rota antes do portal e mantém fechada sem chave
   assert.equal(res.statusCode,503);assert.equal(res.headers['cache-control'],'no-store');assert.match(res.body,/Relatório indisponível/);
  }finally{if(previous!==undefined)process.env.GRUPO_MF_REPORT_KEY=previous;}
 });
+
+test('soma todos os grupos de sessões de cada dia, como o relatório de 30 dias do portal',async()=>{
+ const {buildMetrics}=await import('../server/grupo-mf-report.mjs');
+ const shards=Array.from({length:48},(_,i)=>({visits:i%3,pageViews:i%5}));
+ const db={count:async()=>0,rows:async(table,query)=>query.includes('site_analytics')?shards:[],one:async()=>null};
+ const metrics=await buildMetrics(db,new Date('2026-12-02T12:00:00Z')).catch(e=>({erro:e.message}));
+ assert.equal(metrics.visits30d,shards.reduce((s,r)=>s+r.visits,0));
+ assert.equal(metrics.pageViews30d,shards.reduce((s,r)=>s+r.pageViews,0));
+});
+
