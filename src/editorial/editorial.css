@@ -15,3 +15,10 @@ dialog{border:1px solid #d5dccb;border-radius:18px;background:#fbfaf3;color:var(
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.rail-cards.is-fading{transform:none}}@media(forced-colors:active){.hero h1{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}.hero-outline{display:none}}
 
 .experience-privacy{display:block;margin:20px 0 0;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:11px;opacity:.65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Registro de contatos do site */
+.consent{display:flex;gap:10px;align-items:flex-start;margin:0 0 20px;font-size:12px;line-height:1.5;color:#4f5b49}
+.consent input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--pine)}
+.lead-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#modal .form-error,.form-card .form-error{margin:14px 0 0;font-size:12px;line-height:1.5;color:#9b2c1f}
+.form-error a{color:inherit;text-decoration:underline}
+.lead-done .btn{justify-content:center}

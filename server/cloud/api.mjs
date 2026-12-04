@@ -71,7 +71,7 @@ export function createCloudApi({env=process.env,client=createClient(env),aiFetch
  const spatial=attachCloudSpatial({client,hashOf,ai:intelligence});
  const operations=attachCloudOperations({client,hashOf});
  const whatsapp=attachCloudWhatsApp({client,env});
- const leads=attachCloudLeads({client,hashOf,ai:intelligence,priceProperties:content.priceProperties});
+ const leads=attachCloudLeads({client,hashOf,ai:intelligence,priceProperties:content.priceProperties,env});
  const switchChannel=attachSwitchChannel({client,env});
  const staffWhatsApp=attachStaffWhatsApp({client,hashOf,env});
  const whatsappInbox=attachWhatsAppInbox({client,hashOf,env});
