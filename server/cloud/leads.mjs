@@ -1,10 +1,11 @@
 import {leadFail} from '../../shared/leads.mjs';
 import {createLeads} from '../leads.mjs';
+import {createFaroForward} from '../faro-forward.mjs';
 import {createHash} from 'node:crypto';
 import {propertyRecordsQuery} from '../../shared/portal-content.mjs';
 import {publicAccess} from '../select-access.mjs';
 import {allRecords} from '../../shared/staff-inventory.mjs';
-export function attachCloudLeads({client,hashOf,ai,priceProperties=async rows=>rows}){
+export function attachCloudLeads({client,hashOf,ai,priceProperties=async rows=>rows,env=process.env,fetcher=fetch}){
  const {rest,rpc}=client;
  const store={
   buyerReady:async()=>Number((await rest('eme_lead_settings?id=eq.company&select=*'))[0]?.qualification_version)>=1,
@@ -17,5 +18,5 @@ export function attachCloudLeads({client,hashOf,ai,priceProperties=async rows=>r
   update:(req,_user,id,value)=>rpc('eme_update_lead',{p_session:hashOf(req),p_id:id,p_version:value.version,p_status:value.status,p_assignee:value.assigneeId,p_next:value.nextContactAt,p_note:value.note}),
   settings:async(req,_user,value)=>{const current=(await rest('eme_lead_settings?id=eq.company&select=*'))[0];const ready=!!current&&Object.hasOwn(current,'weights');if(value.mode==='weighted'&&!ready)leadFail(503,'A distribuição por percentuais aguarda a atualização do banco de dados. Execute o SQL de ativação antes de salvar esta regra.');return rpc(ready?'eme_route_leads_v2':'eme_route_leads',{p_session:hashOf(req),p_version:value.version,p_mode:value.mode,p_brokers:value.brokers,...(ready?{p_weights:value.weights}:{})});},
  };
- return createLeads({store,ai,rate:async req=>{const ip=createHash('sha256').update(String(req.headers['x-forwarded-for']||'unknown').split(',')[0]).digest('hex');await rpc('eme_limit',{p_key:'lead:'+ip,p_max:8});await rpc('eme_limit',{p_key:'lead:total',p_max:200});}});
+ return createLeads({store,ai,forward:createFaroForward(env,fetcher),rate:async req=>{const ip=createHash('sha256').update(String(req.headers['x-forwarded-for']||'unknown').split(',')[0]).digest('hex');await rpc('eme_limit',{p_key:'lead:'+ip,p_max:8});await rpc('eme_limit',{p_key:'lead:total',p_max:200});}});
 }
